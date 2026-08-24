@@ -25,16 +25,8 @@ cc_library_shared {
         "-Wno-sign-conversion",
         "-Wno-unused-parameter",
         "-Wno-unused-variable",
-    ] + select(soong_config_variable("qtidisplay", "target_no_raw10_custom_format"), {
-        "true": ["-DNO_RAW10_CUSTOM_FORMAT"],
-        default: [],
-    }) + select(soong_config_variable("qtidisplay", "target_uses_ycrcb_camera_preview"), {
-        "true": ["-DUSE_YCRCB_CAMERA_PREVIEW"],
-        default: [],
-    }) + select(soong_config_variable("qtidisplay", "target_uses_ycrcb_venus_camera_preview"), {
-        "true": ["-DUSE_YCRCB_CAMERA_PREVIEW_VENUS"],
-        default: [],
-    }),
+        "-DNO_RAW10_CUSTOM_FORMAT",
+    ],
     srcs: [
         "gr_utils.cpp",
         "gr_adreno_info.cpp",
@@ -76,11 +68,8 @@ cc_library_shared {
         "-D__QTI_DISPLAY_GRALLOC__",
         "-Wno-sign-conversion",
         "-Wno-unused-parameter",
+        "-DGRALLOC_HANDLE_HAS_RESERVED_SIZE",
     ],
-    export_cflags: select(soong_config_variable("qtidisplay", "gralloc_handle_has_reserved_size"), {
-        "true": ["-DGRALLOC_HANDLE_HAS_RESERVED_SIZE"],
-        default: [],
-    }),
     srcs: [
         "gr_allocator.cpp",
         "gr_buf_mgr.cpp",

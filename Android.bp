@@ -23,6 +23,7 @@ qtidisplay_cc_defaults {
         "-Wno-missing-field-initializers",
         "-Wall",
         "-Werror",
+        "-DGRALLOC_HANDLE_HAS_RESERVED_SIZE",
     ],
     shared_libs: [
         "liblog",
